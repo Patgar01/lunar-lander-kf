@@ -13,6 +13,12 @@ typedef struct parameters
     double mass;        /*kg*/
 }parameters_ty;
 
+typedef struct lander
+{
+    state_ty state;
+    parameters_ty params;
+}lander_ty;
+
 state_ty LanderStepFunc(state_ty state, parameters_ty params, double thrust, double timestep);
 
 #endif /* LANDER_H */
