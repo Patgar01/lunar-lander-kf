@@ -6,21 +6,23 @@ static void CreateLander(lander_ty* lander);
 int main(void)
 {
     lander_ty lander;
-    state_ty ret_state;
+    lander_ty prev_lander;
     double t0 = 0;
-    double timestep = 0.0001;
+    double timestep = 0.5;
 
     CreateLander(&lander);
 
     while(lander.state.altitude > 0)
     {
-        ret_state = LanderStepFunc(&lander, 0, timestep);
+        prev_lander = lander;
+        LanderStepFunc(&lander, 0, timestep);
         t0 = t0 + timestep;
-        lander.state = ret_state;
 
-        printf("Altitude = %f\n", ret_state.altitude);
-        printf("Velocity = %f\n", ret_state.velocity);
+        printf("Altitude = %f\n", lander.state.altitude);
+        printf("Velocity = %f\n", lander.state.velocity);
         printf("Time = %f\n", t0);
+
+        printf("Time to land = %f\n", ExpectedLanding(&prev_lander, 0));
     }
 
     return 0;
