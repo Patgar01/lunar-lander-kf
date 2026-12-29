@@ -2,10 +2,10 @@
 
 #include "lander.h"
 
-static double AccelerationCalc(double thrust, double gravity, double mass);
-static double TimeToGround(double h0, double v0, double a0);
+static double AccelerationCalc(const double thrust, const double gravity, const double mass);
+static double TimeToGround(const double h0, const double v0, const double a0);
 
-void LanderStepFunc(lander_ty* lander, double thrust, double timestep)
+void LanderStepFunc(lander_ty* lander, const double thrust, const double timestep)
 {
     double acceleration = AccelerationCalc(thrust, lander->params.gravity, lander->params.mass);
 
@@ -13,17 +13,17 @@ void LanderStepFunc(lander_ty* lander, double thrust, double timestep)
     lander->state.velocity = lander->state.velocity + acceleration * timestep;
 }
 
-double ExpectedLanding(lander_ty* lander, double thrust)
+double ExpectedLanding(const lander_ty* lander, const double thrust)
 {
     return TimeToGround(lander->state.altitude, lander->state.velocity, AccelerationCalc(thrust, lander->params.gravity, lander->params.mass));
 }
 
-static double AccelerationCalc(double thrust, double gravity, double mass)
+static double AccelerationCalc(const double thrust, const double gravity, const double mass)
 {
     return (thrust-gravity*mass)/mass;
 }
 
-static double TimeToGround(double h0, double v0, double a0)
+static double TimeToGround(const double h0, const double v0, const double a0)
 {
     double a = 0.5 * a0;
     double b = v0;

@@ -20,6 +20,6 @@ typedef struct lander
 }lander_ty;
 
 void LanderStepFunc(lander_ty* lander, double thrust, double timestep);
-double ExpectedLanding(lander_ty* lander, double thrust);
+double ExpectedLanding(const lander_ty* lander, double thrust);
 
 #endif /* LANDER_H */
