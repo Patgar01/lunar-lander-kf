@@ -1,12 +1,12 @@
 #include "lander.h"
 
-state_ty LanderStepFunc(state_ty state, parameters_ty params, double thrust, double timestep)
+state_ty LanderStepFunc(lander_ty* lander, double thrust, double timestep)
 {
-    double forces = thrust-params.gravity*params.mass;
-    double acceleration = forces/params.mass;
+    double forces = thrust-lander->params.gravity*lander->params.mass;
+    double acceleration = forces/lander->params.mass;
 
-    state.altitude = state.altitude + state.velocity * timestep + (0.5*acceleration*timestep*timestep);
-    state.velocity = state.velocity + acceleration * timestep;
+    lander->state.altitude = lander->state.altitude + lander->state.velocity * timestep + (0.5*acceleration*timestep*timestep);
+    lander->state.velocity = lander->state.velocity + acceleration * timestep;
 
-    return state;
+    return lander->state;
 }

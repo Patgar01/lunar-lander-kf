@@ -1,21 +1,20 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include "lander.h"
 
-void CreateLander(lander_ty* lander);
+static void CreateLander(lander_ty* lander);
 
-int main()
+int main(void)
 {
     lander_ty lander;
     state_ty ret_state;
     double t0 = 0;
-    double timestep = 0.5;
+    double timestep = 0.0001;
 
     CreateLander(&lander);
 
     while(lander.state.altitude > 0)
     {
-        ret_state = LanderStepFunc(lander.state, lander.params, 0, timestep);
+        ret_state = LanderStepFunc(&lander, 0, timestep);
         t0 = t0 + timestep;
         lander.state = ret_state;
 
@@ -27,7 +26,7 @@ int main()
     return 0;
 }
 
-void CreateLander(lander_ty* lander)
+static void CreateLander(lander_ty* lander)
 {
     lander->state.altitude = 100;
     lander->state.velocity = 0;
