@@ -1,5 +1,4 @@
 #include <math.h>
-
 #include "lander.h"
 
 static double AccelerationCalc(const double thrust, const double gravity, const double mass);

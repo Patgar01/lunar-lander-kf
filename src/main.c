@@ -1,50 +1,14 @@
 #include <stdio.h>
 #include "lander.h"
-
-static void CreateLander(lander_ty* lander);
+#include "test_lander.h"
 
 int main(void)
 {
     lander_ty lander;
-    double t0 = 0;
-    double timestep = 0.02;
-    double eta = 0;
-
-    CreateLander(&lander);
-    eta = ExpectedLanding(&lander, 0);
-
-    while(lander.state.altitude > 0)
-    {
-        eta = ExpectedLanding(&lander, 0);
-        if(eta < timestep)
-        {
-            LanderStepFunc(&lander, 0, eta);
-            t0 = t0 + eta;
-        }
-        else
-        {
-            LanderStepFunc(&lander, 0, timestep);
-            t0 = t0 + timestep;
-        }
-
-
-        printf("Altitude = %f\n", lander.state.altitude);
-        printf("Velocity = %f\n", lander.state.velocity);
-        printf("Time = %f\n", t0);
-        printf("Time to land = %f\n", eta);
-        if(eta < timestep)
-        {
-            break;
-        }
-    }
+    ETATest(&lander, 100, 0, 1.62, 1000, 0.02, 0);
+    ETATest(&lander, 1000, 1, 1.62, 1500, 0.5, 10);
+    ETATest(&lander, 87, 0, 1.62, 6000, 0.5, 2);
 
     return 0;
 }
 
-static void CreateLander(lander_ty* lander)
-{
-    lander->state.altitude = 100;
-    lander->state.velocity = 0;
-    lander->params.gravity = 1.62;
-    lander->params.mass = 1000;
-}
