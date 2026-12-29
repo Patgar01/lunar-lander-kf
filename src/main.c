@@ -19,13 +19,14 @@ int main(void)
         if(eta < timestep)
         {
             LanderStepFunc(&lander, 0, eta);
+            t0 = t0 + eta;
         }
         else
         {
             LanderStepFunc(&lander, 0, timestep);
+            t0 = t0 + timestep;
         }
 
-        t0 = t0 + timestep;
 
         printf("Altitude = %f\n", lander.state.altitude);
         printf("Velocity = %f\n", lander.state.velocity);
