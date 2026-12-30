@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include "lander.h"
+#include "simulation.h"
 
 static void CreateLander(lander_ty* lander, double h0, double v0, double gravity, double mass);
 
-void SimulateLanding(lander_ty* lander, double h0, double v0, double gravity, double mass, double timestep, double thrust)
+simres_ty SimulateLanding(lander_ty* lander, double h0, double v0, double gravity, double mass, double timestep, double thrust)
 {
     double t0 = 0;
     double eta = 0;
+    simres_ty results;
     CreateLander(lander, h0, v0, gravity, mass);
 
     while(lander->state.altitude > 0)
@@ -23,17 +25,22 @@ void SimulateLanding(lander_ty* lander, double h0, double v0, double gravity, do
             t0 = t0 + timestep;
         }
 
-
-        printf("Altitude = %f\n", lander->state.altitude);
+        /* DEBUG ONLY */
+        /* printf("Altitude = %f\n", lander->state.altitude);
         printf("Velocity = %f\n", lander->state.velocity);
         printf("Time = %f\n", t0);
-        printf("Time to land = %f\n", eta);
+        printf("Time to land = %f\n", eta); */
+
         if(eta < timestep)
         {
             break;
         }
     }
 
+    results.land_time = t0;
+    results.velocity = lander->state.velocity;
+
+    return results;
 }
 
 static void CreateLander(lander_ty* lander, double h0, double v0, double gravity, double mass)
