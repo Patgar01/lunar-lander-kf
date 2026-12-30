@@ -46,7 +46,7 @@ void ETATest(test_params_ty params)
     simres_ty res;
     printf("~~~~~~~~~~~~~~~~ Initiating test ~~~~~~~~~~~~~~~~\n\n");
     res = SimulateLanding(params.lander, params.h0, params.v0, params.gravity, params.mass, params.timestep, params.thrust);
-    assert(fabs(res.land_time-params.expected_t) > 1E-16 && fabs(res.velocity-params.expected_v) > 1E-16);
+    assert(fabs(res.land_time-params.expected_t) < 1E-6 && fabs(res.velocity-params.expected_v) < 1E-6);
     printf("~~~~~~~~~~~~~~~~ PASSED ~~~~~~~~~~~~~~~~\n\n");
 }
 
